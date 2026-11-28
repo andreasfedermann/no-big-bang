@@ -6,6 +6,9 @@
   "engines": {
     "node": ">=22.12.0"
   },
+  "scripts": {
+    "check:paths": ".github/scripts/check-paths.sh"
+  },
   "devDependencies": {
     "@commitlint/cli": "21.3.0",
     "@commitlint/config-conventional": "21.3.0",
