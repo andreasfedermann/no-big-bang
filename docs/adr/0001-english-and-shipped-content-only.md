@@ -22,6 +22,11 @@ commit messages.
 Working notes stay outside the repository. This covers project planning,
 research drafts, naming discussions and anything in another language.
 
+File and folder names use printable ASCII only. A CI check enforces this.
+The language of the content is checked in review, not by a script. Every
+change gets a human review (ADR 3), and a word-based heuristic would flag the
+non-English sources that skills cite.
+
 The method itself is part of what the repository ships. It enters the
 repository as an English document once its critical review is done.
 
@@ -33,5 +38,9 @@ repository as an English document once its critical review is done.
   (see ADR 5).
 - A decision that rests on research records its sources in the ADR itself,
   since the research notes are not in the repository.
+- Paths work the same on every file system. Non-ASCII names break under
+  different Unicode normalization on macOS and Linux.
+- Non-English text that slips into a pull request is caught only by the
+  reviewer.
 - Conversations with maintainers may happen in any language. Only the
   repository content is English.

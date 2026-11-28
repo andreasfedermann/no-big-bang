@@ -22,7 +22,7 @@ only when all of the following hold:
    model, same harness, same task, at least five runs per configuration.
    The advantage counts if the median with skills beats the best run
    without skills. (own decision)
-3. **CI is green and enforces ADR 1, 2 and 5:** language and file names,
+3. **CI is green and enforces ADR 1, 2 and 5:** ASCII file names,
    commit format, citations in skills.
 4. **Installation works** with `npx skills add <owner>/no-big-bang`.
 5. **The README** explains the problem, installation and one worked example.
