@@ -33,5 +33,5 @@ Rationale lives in docs/adr/. A method document follows later.
 - Breaking changes (e.g. a renamed schema field) use `!` and a `BREAKING CHANGE:` footer (ADR 4).
 
 ## Commands
-- Tests: <tbd>
+- Tests: `npm test` (guardrail scripts in .github/scripts/)
 - Evals: <tbd>
