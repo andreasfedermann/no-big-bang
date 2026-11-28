@@ -1,3 +1,0 @@
-# Proper names and titles that may contain umlauts or German words (ADR 1).
-# One literal string per line. Matches are removed before the check runs.
-ETH Zürich
