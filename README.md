@@ -1,0 +1,34 @@
+# no-big-bang
+
+Skills for refactoring legacy code with AI agents, safely and step by step,
+without a big-bang rewrite.
+
+> **Status: work in progress, not usable yet.** The first release (v0.1.0) is
+> published once it meets the [release bar](docs/adr/0006-release-bar-for-v0-1-0.md).
+> Progress is tracked in the [milestones](../../milestones).
+
+## Why
+
+AI agents change code faster than people can review it. On legacy code
+without a safety net, that speed becomes a risk. no-big-bang splits the work
+into phases with clear handover artifacts and human decision points in
+between: from clarifying why to refactor at all, through building a safety
+net, to restructuring and anchoring the result.
+
+## What it will contain
+
+- **Skills:** one per phase, in the open Agent Skills format, independent of
+  any single agent harness.
+- **Guardrails:** git hooks and CI checks that enforce the rules of each phase,
+  for example that characterization tests stay untouched while restructuring.
+- **Schemas:** fixed formats for the artifacts that connect the phases.
+- **Evals:** example repositories with checkable expectations per phase. Every
+  claim that a skill helps is measured against a run without it.
+
+## Decisions
+
+Architecture decisions are recorded in [docs/adr/](docs/adr/).
+
+## License
+
+[MIT](LICENSE)
