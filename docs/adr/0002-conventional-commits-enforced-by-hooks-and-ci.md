@@ -1,0 +1,44 @@
+# 2. Conventional Commits, enforced by hooks and CI
+
+Date: 2026-11-28
+
+## Status
+
+Accepted
+
+## Context
+
+The skillset requires that structural and behavioral changes never share a
+commit (Beck 2023). The repository should follow the same rule it teaches.
+It also requires guardrails to be enforced mechanically, not just described.
+A machine-readable commit format makes both possible and feeds the changelog
+(see ADR 4).
+
+## Decision
+
+Commits follow [Conventional Commits 1.0](https://www.conventionalcommits.org/en/v1.0.0/).
+
+- **Format:** `type(scope): subject`. Subject in imperative mood, English,
+  at most 72 characters.
+- **Scopes follow the folder:** `skills`, `guardrails`, `schemas`, `evals`,
+  `adr`, `docs`. Skills may be more specific, e.g. `skills/phase-4`.
+  Changes to root files take no scope.
+- **Body:** required when the reason is not obvious. It explains why, not what.
+- **Footer:** references, e.g. `Refs: ADR-0003`. Breaking changes use `!`
+  and a `BREAKING CHANGE:` footer.
+- **Structure vs. behavior:** a `refactor:` commit must not change eval
+  expectations or schemas.
+
+Enforcement runs at two levels with the same rules:
+
+- **Locally:** lefthook runs commitlint on `commit-msg`. lefthook is a single
+  binary and does not tie the repository to one language stack.
+- **In CI:** the same check is a required status check on pull requests.
+
+## Consequences
+
+- Wrong messages fail before they reach `main`.
+- The structure-vs-behavior check is custom and has to be written. It is
+  still open how it detects a changed eval expectation.
+- Contributors need lefthook and Node (for commitlint via `npx`) to get local
+  feedback. Without them, CI still catches violations.

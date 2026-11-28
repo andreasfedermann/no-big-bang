@@ -1,0 +1,8 @@
+# macOS
+.DS_Store
+
+# Eval repos under GPL/LGPL (Trivia, JFreeChart): never check in, fetch by script
+evals/repos/
+
+# Serena (local agent configuration)
+.serena/

@@ -1,0 +1,37 @@
+# no-big-bang
+
+Skillset for safe, behavior-preserving refactoring of legacy code with AI agents.
+One skill per phase (0–6), human decision points in between. Phase names are not decided yet.
+Rationale lives in docs/adr/. A method document follows later.
+
+## Structure
+- skills/      one folder per phase, each with SKILL.md (open Agent Skills format)
+- guardrails/  git hooks, CI checks, ratchet baselines
+- schemas/     assignment, findings, issue list, backlog
+- evals/       scenarios and scripts; benchmarks across models and harnesses
+- docs/adr/    architecture decisions (Nygard format)
+
+## Rules
+- The repository holds only what it ships, all in English: content, file and folder names, commits (ADR 1).
+- No working notes in the repository: no planning, research drafts, naming discussions or German text.
+- Skills stay harness-independent: nothing that works in only one agent.
+- Guardrails are enforced mechanically (git hooks, CI), not just described.
+- Keep skills short. Move knowledge needed only sometimes into reference files.
+- Every statement in a skill ends its paragraph with a citation, e.g.
+  `(Feathers 2004, ch. 13)`, or `(own decision)`. Full entries go in references.md (ADR 5).
+- Never check in eval repos under GPL/LGPL (Trivia, JFreeChart). Fetch them by script into evals/repos/.
+- Record larger decisions as an ADR in docs/adr/, not only in a commit.
+- Never mix structural and behavioral changes in one commit.
+
+## Commits and branches
+- Conventional Commits: `type(scope): subject`, imperative, max. 72 characters (ADR 2).
+- Scopes: skills, guardrails, schemas, evals, adr, docs; e.g. `skills/phase-4`. Root files: no scope.
+- Body only when the reason is not obvious: explain why. Footer: `Refs: ADR-0002`.
+- A `refactor:` commit must not change eval expectations or schemas.
+- Never push to main. Short-lived branch (`feat/…`, `fix/…`, `chore/…`, `docs/…`) plus pull request (ADR 3).
+- Squash or rebase merges only; the PR title must follow Conventional Commits.
+- Breaking changes (e.g. a renamed schema field) use `!` and a `BREAKING CHANGE:` footer (ADR 4).
+
+## Commands
+- Tests: <tbd>
+- Evals: <tbd>
