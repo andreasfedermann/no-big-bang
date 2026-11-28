@@ -25,7 +25,7 @@ Rationale lives in docs/adr/. A method document follows later.
 
 ## Commits and branches
 - Conventional Commits: `type(scope): subject`, imperative, max. 72 characters (ADR 2).
-- Scopes: skills, guardrails, schemas, evals, adr, docs; e.g. `skills/phase-4`. Root files: no scope.
+- Scopes: skills, guardrails, schemas, evals, adr, docs; nothing finer. Root files: no scope.
 - Body only when the reason is not obvious: explain why. Footer: `Refs: ADR-0002`.
 - A `refactor:` commit must not change eval expectations or schemas.
 - Never push to main. Short-lived branch (`feat/…`, `fix/…`, `chore/…`, `docs/…`) plus pull request (ADR 3).
