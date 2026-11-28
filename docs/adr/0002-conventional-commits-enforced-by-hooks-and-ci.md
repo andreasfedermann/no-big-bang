@@ -20,9 +20,10 @@ Commits follow [Conventional Commits 1.0](https://www.conventionalcommits.org/en
 
 - **Format:** `type(scope): subject`. Subject in imperative mood, English,
   at most 72 characters.
-- **Scopes follow the folder:** `skills`, `guardrails`, `schemas`, `evals`,
-  `adr`, `docs`. Skills may be more specific, e.g. `skills/phase-4`.
-  Changes to root files take no scope.
+- **Scopes follow the top-level folder:** `skills`, `guardrails`, `schemas`,
+  `evals`, `adr`, `docs`. Nothing finer: the subject names the skill or file,
+  e.g. `feat(skills): add characterization tests to phase 4`. Changes to root
+  files take no scope.
 - **Body:** required when the reason is not obvious. It explains why, not what.
 - **Footer:** references, e.g. `Refs: ADR-0003`. Breaking changes use `!`
   and a `BREAKING CHANGE:` footer.
