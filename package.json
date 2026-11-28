@@ -6,6 +6,9 @@
   "engines": {
     "node": ">=22.12.0"
   },
+  "scripts": {
+    "check:language": "node .github/scripts/check-language.mjs"
+  },
   "devDependencies": {
     "@commitlint/cli": "21.3.0",
     "@commitlint/config-conventional": "21.3.0",
