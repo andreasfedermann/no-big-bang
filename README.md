@@ -29,6 +29,13 @@ net, to restructuring and anchoring the result.
 
 Architecture decisions are recorded in [docs/adr/](docs/adr/).
 
+## Contributing
+
+Commits follow [Conventional Commits](docs/adr/0002-conventional-commits-enforced-by-hooks-and-ci.md).
+Run `npm install` once (Node 22.12 or later). It installs commitlint and
+lefthook and registers the `commit-msg` hook, which rejects messages that
+break the rules.
+
 ## License
 
 [MIT](LICENSE)
