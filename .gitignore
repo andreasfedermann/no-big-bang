@@ -6,3 +6,6 @@ evals/repos/
 
 # Serena (local agent configuration)
 .serena/
+
+# Node (repository tooling)
+node_modules/
