@@ -7,7 +7,9 @@
     "node": ">=22.12.0"
   },
   "scripts": {
-    "check:paths": ".github/scripts/check-paths.sh"
+    "test": "node --test \".github/scripts/*.test.mjs\"",
+    "check:paths": ".github/scripts/check-paths.sh",
+    "check:citations": "node .github/scripts/check-citations.mjs"
   },
   "devDependencies": {
     "@commitlint/cli": "21.3.0",
