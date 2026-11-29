@@ -1,7 +1,7 @@
 // Fails if a pull request body lacks the maintainer's own explanation (ADR 13).
 //
 // Required: a `## Theory` and a `## Prediction` section, each with text
-// beyond HTML comments. The template's hints are HTML comments, so an
+// beyond HTML comments and the `Result:` line. The template's hints are HTML comments, so an
 // unchanged template fails. Whether the text is right is up to the review:
 // this check only sees that something was written.
 //
@@ -22,13 +22,22 @@ export function sectionOf(body, name) {
   return (end < 0 ? rest : rest.slice(0, end)).join('\n').trim();
 }
 
-const withoutComments = (text) => text.replace(/<!--[\s\S]*?-->/g, '').trim();
+// A `Result:` line records the measured outcome (ADR 15). It is not part
+// of what the maintainer wrote, so it does not fill a section.
+// Stryker disable next-line Regex: without ^ only text that stays non-empty gets shorter.
+const RESULT_LINE = /^Result:.*/gm;
+
+const written = (text) =>
+  text
+    .replace(/<!--[\s\S]*?-->/g, '')
+    .replace(RESULT_LINE, '')
+    .trim();
 
 export function problems(body) {
   return REQUIRED.flatMap((name) => {
     const section = sectionOf(body, name);
     if (section === undefined) return [`missing section: ## ${name}`];
-    if (withoutComments(section) === '') return [`empty section: ## ${name}`];
+    if (written(section) === '') return [`empty section: ## ${name}`];
     return [];
   });
 }

@@ -1,6 +1,7 @@
 // Run: npm test
 
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { test } from 'vitest';
 import { problems, run, sectionOf } from './check-pr-body.mjs';
 
@@ -38,6 +39,28 @@ test('rejects a section with only whitespace before the next heading', () => {
 test('accepts multi-line template comments followed by text', () => {
   const body = '## Theory\n<!--\nline one\nline two\n-->\nWritten.\n## Prediction\nNone.';
   assert.deepEqual(problems(body), []);
+});
+
+test('a result line alone is not a prediction', () => {
+  const body = filled.replace('Mutation score stays at 77.', '<!-- hint -->\n\nResult: 100');
+  assert.deepEqual(problems(body), ['empty section: ## Prediction']);
+  const blank = filled.replace('Mutation score stays at 77.', 'Result:');
+  assert.deepEqual(problems(blank), ['empty section: ## Prediction']);
+});
+
+test('accepts a prediction together with its result', () => {
+  const body = filled.replace('Mutation score stays at 77.', 'Below 95.\n\nResult: 100.');
+  assert.deepEqual(problems(body), []);
+  const inline = filled.replace('Mutation score stays at 77.', 'I expect Result: below 95.');
+  assert.deepEqual(problems(inline), []);
+});
+
+test('the unchanged pull request template fails', () => {
+  const template = readFileSync(new URL('../pull_request_template.md', import.meta.url), 'utf8');
+  assert.deepEqual(problems(template), [
+    'empty section: ## Theory',
+    'empty section: ## Prediction',
+  ]);
 });
 
 test('ends a section at the next level-two heading only', () => {
