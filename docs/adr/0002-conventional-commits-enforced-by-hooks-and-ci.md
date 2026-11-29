@@ -28,18 +28,23 @@ Commits follow [Conventional Commits 1.0](https://www.conventionalcommits.org/en
 - **Footer:** references, e.g. `Refs: ADR-0003`. Breaking changes use `!`
   and a `BREAKING CHANGE:` footer.
 - **Structure vs. behavior:** a `refactor:` commit must not change eval
-  expectations or schemas.
+  expectations or schemas. Expectations live in an `expected/` folder
+  anywhere below `evals/`; schemas are everything below `schemas/`. The check
+  works on paths only, so it does not depend on the eval format. With a
+  `refactor:` pull request title, the whole pull request counts, since a
+  squash merge turns it into one commit.
 
 Enforcement runs at two levels with the same rules:
 
-- **Locally:** lefthook runs commitlint on `commit-msg`. lefthook is a single
-  binary and does not tie the repository to one language stack.
-- **In CI:** the same check is a required status check on pull requests.
+- **Locally:** lefthook runs commitlint and the structure-vs-behavior check
+  on `commit-msg`. lefthook is a single binary and does not tie the
+  repository to one language stack.
+- **In CI:** the same checks are required status checks on pull requests.
 
 ## Consequences
 
 - Wrong messages fail before they reach `main`.
-- The structure-vs-behavior check is custom and has to be written. It is
-  still open how it detects a changed eval expectation.
+- Evals must keep their expectations in `expected/` folders, or the
+  structure-vs-behavior check cannot see them.
 - Contributors need lefthook and Node (for commitlint via `npx`) to get local
   feedback. Without them, CI still catches violations.
