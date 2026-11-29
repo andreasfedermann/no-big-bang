@@ -14,7 +14,9 @@
     "lint": "biome check",
     "mutation": "stryker run",
     "check:ratchet": "node .github/scripts/check-ratchet.mjs",
-    "check:refactor": "node .github/scripts/check-refactor.mjs"
+    "check:refactor": "node .github/scripts/check-refactor.mjs",
+    "test:e2e": "vitest run --config vitest.e2e.config.mjs",
+    "score:phase-4": "node evals/scripts/score-phase-4.mjs"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.9",

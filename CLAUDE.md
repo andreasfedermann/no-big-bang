@@ -39,4 +39,4 @@ Rationale lives in docs/adr/. A method document follows later.
 - Tests: `npm test` (Vitest, scripts in .github/scripts/ and evals/scripts/)
 - Mutation: `npm run mutation` (Stryker; baseline in .github/mutation-baseline.json, never lower it)
 - Lint and format: `npm run lint`, fix with `npx biome check --write`
-- Evals: <tbd>
+- Evals: `npm run fetch:gilded-rose`, then `npm run score:phase-4 -- evals/repos/gilded-rose` (ADR 11); end-to-end tests: `npm run test:e2e`
