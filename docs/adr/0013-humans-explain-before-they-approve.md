@@ -40,12 +40,17 @@ decision says what happens at them.
   the expected result. A wrong prediction marks a gap in the theory.
 - The agent never writes the explanation or the prediction itself, not even
   when the human asks it to.
+- The method does not say where the explanation is kept. Teach-back happens
+  between the human and the agent; publishing it is optional.
 
 ### In this repository
 
 - Every pull request has a `## Theory` and a `## Prediction` section,
   written by the maintainer as described above. The pull request template
   provides both.
+- `## Theory` covers this change only, in two or three sentences. The
+  maintainer's wider theory of the project, including doubts and direction,
+  stays private.
 - A CI check fails if a section is missing or holds only the template's
   comments.
 - Agents that open pull requests leave both sections untouched.
@@ -53,7 +58,7 @@ decision says what happens at them.
 ## Consequences
 
 - The repository applies its own rule, and every merged pull request shows
-  it in public.
+  it in public, limited to the theory of each change.
 - The check sees only that something was written, not whether it is true.
   That stays with the review.
 - Agents open pull requests through the maintainer's account, so the check

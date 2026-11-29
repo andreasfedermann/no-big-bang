@@ -1,8 +1,9 @@
 ## Theory
 
 <!--
-Written by the maintainer, in your own words, without looking at the diff:
-what changes, why this way, and what breaks if it is wrong.
+Written by the maintainer, in your own words, without looking at the diff.
+Two or three sentences about this change: what changes, why this way, and
+what breaks if it is wrong. Deeper thoughts about the project stay private.
 Agents never fill in this section (ADR 13).
 -->
 
