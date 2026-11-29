@@ -10,6 +10,9 @@ export default {
     'evals/scripts/*.mjs',
     '!.github/scripts/*.test.mjs',
     '!evals/scripts/*.test.mjs',
+    // A test double that runs only as a child process, which Stryker cannot
+    // attribute. run-eval.test.mjs checks each of its behaviors.
+    '!evals/scripts/fake-agent.mjs',
   ],
   coverageAnalysis: 'perTest',
   reporters: ['clear-text', 'progress'],
