@@ -33,7 +33,7 @@ different effort do not compare the same thing, even with equal models.
   | Claude Code | Opus 5.5 | Sonnet 5.5 |
   | Codex | GPT-6.2-Astra | GPT-6.2-Sol |
 
-- Every run pins the reasoning effort to `high`, a level both harnesses
+- Every run pins the reasoning effort to `medium`, a level both harnesses
   offer, and records it.
 - A release needs the advantage on at least one configuration of each
   harness. It reports the result of every release configuration, including
