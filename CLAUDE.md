@@ -39,7 +39,7 @@ Rationale lives in docs/adr/. A method document follows later.
 - A `refactor:` commit must not change eval expectations or schemas.
 - Never push to main. Short-lived branch (`feat/…`, `fix/…`, `chore/…`, `docs/…`) plus pull request (ADR 3).
 - Squash or rebase merges only; the PR title must follow Conventional Commits.
-- Pull request descriptions carry no session link and no "Generated with Claude Code" line.
+- No agent attribution: commit messages carry no `Co-Authored-By` or session trailer, pull request descriptions no session link and no "Generated with Claude Code" line.
 - Breaking changes (e.g. a renamed schema field) use `!` and a `BREAKING CHANGE:` footer (ADR 4).
 
 ## Commands
