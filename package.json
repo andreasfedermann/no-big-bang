@@ -7,9 +7,10 @@
     "node": ">=22.12.0"
   },
   "scripts": {
-    "test": "node --test .github/scripts/*.test.mjs",
+    "test": "node --test .github/scripts/*.test.mjs evals/scripts/*.test.mjs",
     "check:paths": ".github/scripts/check-paths.sh",
-    "check:citations": "node .github/scripts/check-citations.mjs"
+    "check:citations": "node .github/scripts/check-citations.mjs",
+    "fetch:gilded-rose": "node evals/scripts/fetch-gilded-rose.mjs"
   },
   "devDependencies": {
     "@commitlint/cli": "21.3.0",

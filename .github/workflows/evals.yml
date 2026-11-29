@@ -1,0 +1,25 @@
+# Eval scripts fetch and build their scenarios as expected (ADR 7).
+name: evals
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  evals:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+      - name: Test the eval scripts
+        run: node --test evals/scripts/*.test.mjs
+      - name: Fetch Gilded Rose and run its starter test
+        run: |
+          node evals/scripts/fetch-gilded-rose.mjs
+          cd evals/repos/gilded-rose
+          npm ci --no-audit --no-fund
+          npm test
