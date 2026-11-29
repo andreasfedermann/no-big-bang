@@ -9,3 +9,7 @@ evals/repos/
 
 # Node (repository tooling)
 node_modules/
+
+# Stryker (mutation testing)
+.stryker-tmp/
+reports/

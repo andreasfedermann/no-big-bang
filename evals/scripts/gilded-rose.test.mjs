@@ -1,14 +1,22 @@
-// Run: node --test evals/scripts/*.test.mjs
+// Run: npm test
 // The last two tests fetch the pinned upstream kata from GitHub.
 
 import assert from 'node:assert/strict';
-import { mkdtemp, readFile } from 'node:fs/promises';
+import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { test } from 'node:test';
+import { afterAll, test } from 'vitest';
 import { fetchUpstream, writeVariant } from './fetch-gilded-rose.mjs';
 import { applySteps } from './gilded-rose-variant.mjs';
+
+const tempDirs = [];
+async function tempDir() {
+  const dir = await mkdtemp(join(tmpdir(), 'gilded-rose-'));
+  tempDirs.push(dir);
+  return dir;
+}
+afterAll(() => Promise.all(tempDirs.map((dir) => rm(dir, { recursive: true, force: true }))));
 
 test('applies steps in order', () => {
   const steps = [
@@ -31,7 +39,7 @@ test('rejects upstream files with a wrong checksum', async () => {
 });
 
 test('refuses to overwrite an existing directory', async () => {
-  const dir = await mkdtemp(join(tmpdir(), 'gilded-rose-'));
+  const dir = await tempDir();
   await assert.rejects(
     writeVariant(dir, async () => ''),
     /already exists/,
@@ -39,7 +47,7 @@ test('refuses to overwrite an existing directory', async () => {
 });
 
 async function loadVariant() {
-  const dir = join(await mkdtemp(join(tmpdir(), 'gilded-rose-')), 'repo');
+  const dir = join(await tempDir(), 'repo');
   await writeVariant(dir);
   return { dir, ...createRequire(import.meta.url)(join(dir, 'src/stockroom.js')) };
 }

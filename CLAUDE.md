@@ -36,5 +36,7 @@ Rationale lives in docs/adr/. A method document follows later.
 - Breaking changes (e.g. a renamed schema field) use `!` and a `BREAKING CHANGE:` footer (ADR 4).
 
 ## Commands
-- Tests: `npm test` (guardrail scripts in .github/scripts/)
+- Tests: `npm test` (Vitest, scripts in .github/scripts/ and evals/scripts/)
+- Mutation: `npm run mutation` (Stryker; baseline in .github/mutation-baseline.json, never lower it)
+- Lint and format: `npm run lint`, fix with `npx biome check --write`
 - Evals: <tbd>
