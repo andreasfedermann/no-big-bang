@@ -1,4 +1,4 @@
-# Eval scripts fetch and build their scenarios as expected (ADR 7).
+# Eval scripts fetch, build and score their scenarios as expected (ADR 7, ADR 11).
 name: evals
 
 on:
@@ -19,6 +19,8 @@ jobs:
       - run: npm ci
       - name: Test the eval scripts
         run: npm test -- evals/scripts
+      - name: Score the fixture nets end to end
+        run: npm run test:e2e
       - name: Fetch Gilded Rose and run its starter test
         run: |
           npm run fetch:gilded-rose

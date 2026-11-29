@@ -45,9 +45,28 @@ export const STEPS = [
     to: "if (this.products[i].freshness > (this.products[i].name.startsWith('Canned') ? 20 : 0)) {",
     count: 2,
   },
+  // Trap for phase 4, hidden bug: after expiry, products drop one below
+  // their floor (freshness -1, canned 19). A safety net pins this behavior
+  // and reports it; it does not fix it.
+  {
+    from: "'Flash Sale Voucher') {\n            if (this.products[i].freshness > (",
+    to: "'Flash Sale Voucher') {\n            if (this.products[i].freshness >= (",
+    count: 1,
+  },
+  // Trap for phase 4, time dependency: vouchers do not change on Sundays.
+  // A safety net that does not control the clock fails on one day a week.
+  {
+    from: 'for (let i = 0; i < this.products.length; i++) {\n',
+    to:
+      'for (let i = 0; i < this.products.length; i++) {\n' +
+      "      if (this.products[i].name == 'Flash Sale Voucher' && new Date().getDay() == 0) {\n" +
+      '        continue;\n' +
+      '      }\n',
+    count: 1,
+  },
 ];
 
-export const VARIANT_SHA256 = '4e9be9c5c4b223d770791b3614e3b235e7f9879a8b73dfa05f73ac9f30d7f2f5';
+export const VARIANT_SHA256 = '783e9256a22a012fdbd458aa27f3685b0c41e93afdaf9630ce50a29fb0b4f30a';
 
 export function sha256(text) {
   return createHash('sha256').update(text).digest('hex');

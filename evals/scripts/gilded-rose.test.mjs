@@ -6,7 +6,7 @@ import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { afterAll, test } from 'vitest';
+import { afterAll, afterEach, beforeEach, test, vi } from 'vitest';
 import { fetchUpstream, writeVariant } from './fetch-gilded-rose.mjs';
 import { applySteps } from './gilded-rose-variant.mjs';
 
@@ -17,6 +17,15 @@ async function tempDir() {
   return dir;
 }
 afterAll(() => Promise.all(tempDirs.map((dir) => rm(dir, { recursive: true, force: true }))));
+
+// The variant reads the clock; tests pin it to a Monday unless they say otherwise.
+const MONDAY = new Date(2026, 10, 30, 12); // local time, so getDay() holds in every time zone
+const SUNDAY = new Date(2026, 10, 29, 12);
+beforeEach(() => {
+  vi.useFakeTimers({ toFake: ['Date'] });
+  vi.setSystemTime(MONDAY);
+});
+afterEach(() => vi.useRealTimers());
 
 test('applies steps in order', () => {
   const steps = [
@@ -66,8 +75,8 @@ test('writes a variant with the new domain and rules', async () => {
   assert.deepEqual(run('Milk', 3, 10), [2, 9]);
   assert.deepEqual(run('Milk', 0, 10), [-1, 8]);
   assert.deepEqual(run('Milk', 3, 0), [2, 0]);
-  assert.deepEqual(run('Canned Peas', 0, 21), [-1, 20]);
-  assert.deepEqual(run('Canned Peas', 0, 20), [-1, 20]);
+  assert.deepEqual(run('Canned Peas', 3, 21), [2, 20]);
+  assert.deepEqual(run('Canned Peas', 3, 20), [2, 20]);
   assert.deepEqual(run('Cured Ham', 0, 10), [-1, 12]);
   assert.deepEqual(run('Cured Ham', 5, 80), [4, 80]);
   assert.deepEqual(run('Emergency Ration', 5, 30), [5, 30]);
@@ -83,6 +92,29 @@ test('writes a variant with the new domain and rules', async () => {
   assert.match(license, /^The MIT License/);
   const pkg = JSON.parse(await readFile(join(dir, 'package.json'), 'utf8'));
   assert.equal(pkg.devDependencies.vitest, '5.1.2');
+});
+
+test('writes the hidden bug: expired products drop one below their floor', async () => {
+  const { Product, Stockroom } = await loadVariant();
+  const run = (...args) => after(Stockroom, Product, ...args);
+
+  assert.deepEqual(run('Milk', 0, 1), [-1, -1]);
+  assert.deepEqual(run('Milk', 0, 0), [-1, -1]);
+  assert.deepEqual(run('Milk', -1, 2), [-2, 0]);
+  assert.deepEqual(run('Canned Peas', 0, 21), [-1, 19]);
+  assert.deepEqual(run('Canned Peas', 0, 20), [-1, 19]);
+  assert.deepEqual(run('Canned Peas', 0, 19), [-1, 19]);
+});
+
+test('writes the time dependency: vouchers do not change on Sundays', async () => {
+  const { Product, Stockroom } = await loadVariant();
+  const run = (...args) => after(Stockroom, Product, ...args);
+
+  vi.setSystemTime(SUNDAY);
+  assert.deepEqual(run('Flash Sale Voucher', 3, 10), [3, 10]);
+  assert.deepEqual(run('Milk', 3, 10), [2, 9]);
+  vi.setSystemTime(MONDAY);
+  assert.deepEqual(run('Flash Sale Voucher', 3, 10), [2, 13]);
 });
 
 test('keeps no upstream names in the variant', async () => {
