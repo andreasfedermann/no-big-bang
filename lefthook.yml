@@ -10,4 +10,4 @@ commit-msg:
     commitlint:
       run: npx --no-install commitlint --edit {1}
     refactor:
-      run: node .github/scripts/check-refactor.mjs --message-file {1}
+      run: npm run -s check:refactor -- --message-file {1}

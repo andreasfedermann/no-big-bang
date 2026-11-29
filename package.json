@@ -4,22 +4,29 @@
   "description": "Repository tooling for no-big-bang. Not a published package.",
   "license": "MIT",
   "engines": {
-    "node": ">=22.12.0"
+    "node": "^22.12.0 || ^24.0.0 || >=26.0.0"
   },
   "scripts": {
-    "test": "node --test .github/scripts/*.test.mjs evals/scripts/*.test.mjs",
+    "test": "vitest run",
     "check:paths": ".github/scripts/check-paths.sh",
     "check:citations": "node .github/scripts/check-citations.mjs",
     "fetch:gilded-rose": "node evals/scripts/fetch-gilded-rose.mjs",
-    "lint": "biome check"
+    "lint": "biome check",
+    "mutation": "stryker run",
+    "check:ratchet": "node .github/scripts/check-ratchet.mjs",
+    "check:refactor": "node .github/scripts/check-refactor.mjs"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.9",
     "@commitlint/cli": "21.3.0",
     "@commitlint/config-conventional": "21.3.0",
-    "lefthook": "2.2.4"
+    "@stryker-mutator/core": "10.1.1",
+    "@stryker-mutator/vitest-runner": "10.1.1",
+    "lefthook": "2.2.4",
+    "vitest": "5.1.2"
   },
   "allowScripts": {
-    "lefthook@2.2.4": true
+    "lefthook@2.2.4": true,
+    "fsevents": false
   }
 }

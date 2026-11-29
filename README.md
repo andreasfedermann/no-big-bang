@@ -32,9 +32,10 @@ Architecture decisions are recorded in [docs/adr/](docs/adr/).
 ## Contributing
 
 Commits follow [Conventional Commits](docs/adr/0002-conventional-commits-enforced-by-hooks-and-ci.md).
-Run `npm install` once (Node 22.12 or later). It installs commitlint and
-lefthook and registers the `commit-msg` hook, which rejects messages that
-break the rules.
+Run `npm install` once (Node 22.12+, 24 or 26+). It installs the dev tools
+and registers the git hooks: `pre-commit` runs Biome on staged files,
+`commit-msg` rejects messages that break the rules. `npm test` runs the
+tests, `npm run mutation` the mutation tests.
 
 ## License
 
