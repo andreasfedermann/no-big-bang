@@ -15,6 +15,12 @@ into phases with clear handover artifacts and human decision points in
 between: from clarifying why to refactor at all, through building a safety
 net, to restructuring and anchoring the result.
 
+At each decision point, the human explains the current state in their own
+words before approving it, and the agent never writes that explanation.
+Speed is worth little if nobody understands the system afterwards. We hold
+ourselves to the same rule: every pull request here carries a short theory
+of the change, written by the maintainer ([ADR 13](docs/adr/0013-humans-explain-before-they-approve.md)).
+
 ## What it will contain
 
 - **Skills:** one per phase, in the open Agent Skills format, independent of
