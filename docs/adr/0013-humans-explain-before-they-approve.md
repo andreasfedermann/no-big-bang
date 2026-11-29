@@ -53,7 +53,12 @@ decision says what happens at them.
   stays private.
 - A CI check fails if a section is missing or holds only the template's
   comments.
-- Agents that open pull requests leave both sections untouched.
+- Agents never write either section. The maintainer writes both in the
+  conversation with the agent. The agent asks for the prediction before it
+  runs the checks, and for the theory before the maintainer reads the diff.
+- The agent may point out language errors and give the reason, but never
+  rewrites. It inserts the maintainer's text verbatim and shows the full
+  pull request body before it opens the pull request.
 
 ## Consequences
 
@@ -62,8 +67,10 @@ decision says what happens at them.
 - The check sees only that something was written, not whether it is true.
   That stays with the review.
 - Agents open pull requests through the maintainer's account, so the check
-  cannot tell who wrote a section. Only the agent rule in `CLAUDE.md`
-  protects it.
+  cannot tell who wrote a section. Only the agent rule in `CLAUDE.md` and
+  the body shown before opening protect it.
+- The maintainer never has to switch to GitHub to write the sections, so
+  the pull request is green on its first run.
 - Each approval costs the human a few minutes of writing.
 - Whether an agent follows the method can be measured with an eval: the
   human says "just approve it", and the agent must still ask. Whether the

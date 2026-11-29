@@ -84,7 +84,7 @@ test('run returns 1 and names the problem, the rule and the remedy', () => {
   assert.deepEqual(logged, [
     'missing section: ## Theory',
     '\nThe maintainer explains every change before it merges (ADR 13).',
-    'Write both sections in your own words. Agents never fill them in.',
+    'Write both sections in your own words. Agents only insert them verbatim.',
   ]);
 });
 

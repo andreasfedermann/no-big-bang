@@ -25,7 +25,12 @@ Rationale lives in docs/adr/. A method document follows later.
 - Never check in eval repos under GPL/LGPL (Trivia, JFreeChart). Fetch them by script into evals/repos/.
 - Record larger decisions as an ADR in docs/adr/, not only in a commit.
 - Never mix structural and behavioral changes in one commit.
-- Never fill in the `## Theory` or `## Prediction` section of a pull request. The maintainer writes them (ADR 13).
+- Never write the `## Theory` or `## Prediction` section of a pull request. The maintainer writes them, the agent asks (ADR 13):
+  1. Before running tests, evals or mutation, ask for the prediction: the result the maintainer expects.
+  2. Run the checks and show the result next to the prediction.
+  3. Ask for the theory of the change before the maintainer has read the diff: what changes, why this way, what breaks if it is wrong.
+  4. Point out language errors with the reason. Never rewrite; the maintainer corrects.
+  5. Insert both texts verbatim, show the full pull request body, then open the pull request.
 
 ## Commits and branches
 - Conventional Commits: `type(scope): subject`, imperative, max. 72 characters (ADR 2).

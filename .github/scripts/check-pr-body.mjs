@@ -39,7 +39,7 @@ export function run(body, log) {
   if (found.length === 0) return 0;
   log(found.join('\n'));
   log('\nThe maintainer explains every change before it merges (ADR 13).');
-  log('Write both sections in your own words. Agents never fill them in.');
+  log('Write both sections in your own words. Agents only insert them verbatim.');
   return 1;
 }
 
