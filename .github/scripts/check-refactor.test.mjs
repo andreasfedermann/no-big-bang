@@ -1,6 +1,7 @@
 // Run: npm test
-import { test } from 'node:test';
+
 import assert from 'node:assert/strict';
+import { test } from 'node:test';
 import { headerOf, isProtected, isRefactor } from './check-refactor.mjs';
 
 test('recognizes refactor headers', () => {
