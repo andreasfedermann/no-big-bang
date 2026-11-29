@@ -16,6 +16,7 @@ Rationale lives in docs/adr/. A method document follows later.
 - No working notes in the repository: no planning, research drafts, naming discussions or German text.
 - Skills stay harness-independent: nothing that works in only one agent.
 - Guardrails are enforced mechanically (git hooks, CI), not just described.
+- Every guardrail has unit tests and must turn red on a deliberate violation before it counts as done (ADR 8).
 - Keep skills short. Move knowledge needed only sometimes into reference files.
 - Every statement in a skill ends its paragraph with a citation, e.g.
   `(Feathers 2004, ch. 13)`, or `(own decision)`. Full entries go in references.md (ADR 5).
