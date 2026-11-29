@@ -46,3 +46,4 @@ Rationale lives in docs/adr/. A method document follows later.
 - Mutation: `npm run mutation` (Stryker; baseline in .github/mutation-baseline.json, never lower it)
 - Lint and format: `npm run lint`, fix with `npx biome check --write`
 - Evals: `npm run fetch:gilded-rose`, then `npm run score:phase-4 -- evals/repos/gilded-rose` (ADR 11); end-to-end tests: `npm run test:e2e`
+- Eval runs: `npm run eval:run -- --harness claude|codex --model <m> --skills none|<ref>` (ADR 12); needs `CLAUDE_CODE_OAUTH_TOKEN` or a codex login, never an API key

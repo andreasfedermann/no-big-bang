@@ -30,6 +30,7 @@ of the change, written by the maintainer ([ADR 13](docs/adr/0013-humans-explain-
 - **Schemas:** fixed formats for the artifacts that connect the phases.
 - **Evals:** example repositories with checkable expectations per phase. Every
   claim that a skill helps is measured against a run without it.
+  [evals/](evals/README.md) shows how to reproduce a measurement.
 
 ## Decisions
 

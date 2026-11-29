@@ -13,3 +13,6 @@ node_modules/
 # Stryker (mutation testing)
 .stryker-tmp/
 reports/
+
+# Eval transcripts (agent output per run); results in evals/results/ are tracked
+evals/transcripts/

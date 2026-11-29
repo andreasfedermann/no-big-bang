@@ -17,7 +17,8 @@
     "check:refactor": "node .github/scripts/check-refactor.mjs",
     "check:pr-body": "node .github/scripts/check-pr-body.mjs",
     "test:e2e": "vitest run --config vitest.e2e.config.mjs",
-    "score:phase-4": "node evals/scripts/score-phase-4.mjs"
+    "score:phase-4": "node evals/scripts/score-phase-4.mjs",
+    "eval:run": "node evals/scripts/run-eval.mjs"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.9",
