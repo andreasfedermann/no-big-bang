@@ -1,0 +1,28 @@
+# A refactor commit must not change eval expectations or schemas (ADR 2).
+name: refactor
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+
+permissions:
+  contents: read
+
+jobs:
+  refactor:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+      - name: Test the checker
+        run: node --test .github/scripts/check-refactor.test.mjs
+      - name: Check refactor commits and title
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+          TITLE: ${{ github.event.pull_request.title }}
+        run: node .github/scripts/check-refactor.mjs --range "$BASE" "$HEAD" --title "$TITLE"
