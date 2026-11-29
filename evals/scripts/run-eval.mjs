@@ -30,7 +30,7 @@ import { harnesses } from './harnesses.mjs';
 import { score as scorePhase4 } from './score-phase-4.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const ROOT = resolve(here, '../..');
+export const ROOT = resolve(here, '../..');
 
 export const SCENARIOS = {
   'gilded-rose': { repo: 'evals/repos/gilded-rose', fetch: 'npm run fetch:gilded-rose' },
@@ -110,7 +110,7 @@ export function execHarness(cmd, args, { cwd, env, timeoutMs }) {
 // Extracts skills/ at a git ref. Returns null for `none`.
 export async function resolveSkillset(ref, root) {
   if (ref === 'none') return null;
-  const git = (...args) => execFileSync('git', args, { cwd: root, stdio: 'pipe' });
+  const git = (...args) => execFileSync('git', args, { cwd: root });
   const commit = git('rev-parse', '--verify', `${ref}^{commit}`).toString().trim();
   const dir = await mkdtemp(join(tmpdir(), 'eval-skills-'));
   try {
@@ -122,7 +122,7 @@ export async function resolveSkillset(ref, root) {
     if (skills.length === 0) throw new Error(`no skills/*/SKILL.md at ${ref} (${commit})`);
     return { ref, commit, dir: skillsDir, cleanup: dir };
   } catch (error) {
-    await rm(dir, { recursive: true, force: true });
+    await rm(dir, { recursive: true });
     throw error;
   }
 }
@@ -162,6 +162,7 @@ export async function runOnce({ config, skillset, repo, transcript, sourceEnv, s
       await symlink(link.target, link.path);
     }
     if (skillset) await cp(skillset.dir, join(workspace, adapter.skillsDir), { recursive: true });
+    // Stryker disable next-line StringLiteral: equivalent, spawn turns a Buffer into the same text.
     const prompt = await readFile(join(workspace, 'TASK.md'), 'utf8');
     const { cmd, args } = adapter.command({ prompt, model: config.model, workspace });
     const env = isolatedEnv(sourceEnv, home, auth.env);

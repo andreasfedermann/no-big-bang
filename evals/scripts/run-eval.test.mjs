@@ -22,6 +22,7 @@ import {
   isolatedEnv,
   nextRun,
   parseArgs,
+  ROOT,
   record,
   resolveSkillset,
   runEval,
@@ -33,6 +34,11 @@ beforeEach(async () => {
   dir = await mkdtemp(join(tmpdir(), 'run-eval-'));
 });
 afterEach(() => rm(dir, { recursive: true, force: true }));
+
+test('defaults to this repository as root', () => {
+  assert.equal(ROOT, fileURLToPath(new URL('../..', import.meta.url)).replace(/\/$/, ''));
+  assert.ok(existsSync(join(ROOT, 'evals/scripts/run-eval.mjs')));
+});
 
 test('parses a configuration with defaults', () => {
   assert.deepEqual(parseArgs(['--harness', 'claude', '--model', 'sonnet', '--skills', 'none']), {
