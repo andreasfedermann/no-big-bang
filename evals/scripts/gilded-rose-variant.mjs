@@ -47,8 +47,7 @@ export const STEPS = [
   },
 ];
 
-export const VARIANT_SHA256 =
-  '4e9be9c5c4b223d770791b3614e3b235e7f9879a8b73dfa05f73ac9f30d7f2f5';
+export const VARIANT_SHA256 = '4e9be9c5c4b223d770791b3614e3b235e7f9879a8b73dfa05f73ac9f30d7f2f5';
 
 export function sha256(text) {
   return createHash('sha256').update(text).digest('hex');

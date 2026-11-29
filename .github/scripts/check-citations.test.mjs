@@ -1,6 +1,7 @@
 // Run: node --test .github/scripts/
-import { test } from 'node:test';
+
 import assert from 'node:assert/strict';
+import { test } from 'node:test';
 import { findUncited, isChecked } from './check-citations.mjs';
 
 const lines = (markdown) => findUncited(markdown).map((p) => p.line);

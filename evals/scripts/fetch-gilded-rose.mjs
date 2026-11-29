@@ -1,10 +1,11 @@
 // Fetches the pinned Gilded Rose kata and writes the public eval variant.
 // Run: node evals/scripts/fetch-gilded-rose.mjs [out-dir]
-import { cp, mkdir, writeFile } from 'node:fs/promises';
+
 import { existsSync } from 'node:fs';
+import { cp, mkdir, writeFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { UPSTREAM, VARIANT_SHA256, buildVariant, sha256 } from './gilded-rose-variant.mjs';
+import { buildVariant, sha256, UPSTREAM, VARIANT_SHA256 } from './gilded-rose-variant.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const TEMPLATE = resolve(here, '../scenarios/gilded-rose');

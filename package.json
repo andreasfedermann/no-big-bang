@@ -10,9 +10,11 @@
     "test": "node --test .github/scripts/*.test.mjs evals/scripts/*.test.mjs",
     "check:paths": ".github/scripts/check-paths.sh",
     "check:citations": "node .github/scripts/check-citations.mjs",
-    "fetch:gilded-rose": "node evals/scripts/fetch-gilded-rose.mjs"
+    "fetch:gilded-rose": "node evals/scripts/fetch-gilded-rose.mjs",
+    "lint": "biome check"
   },
   "devDependencies": {
+    "@biomejs/biome": "2.6.9",
     "@commitlint/cli": "21.3.0",
     "@commitlint/config-conventional": "21.3.0",
     "lefthook": "2.2.4"

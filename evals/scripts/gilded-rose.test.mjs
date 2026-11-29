@@ -1,13 +1,14 @@
 // Run: node --test evals/scripts/*.test.mjs
 // The last two tests fetch the pinned upstream kata from GitHub.
-import { test } from 'node:test';
+
 import assert from 'node:assert/strict';
 import { mkdtemp, readFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { applySteps } from './gilded-rose-variant.mjs';
+import { test } from 'node:test';
 import { fetchUpstream, writeVariant } from './fetch-gilded-rose.mjs';
+import { applySteps } from './gilded-rose-variant.mjs';
 
 test('applies steps in order', () => {
   const steps = [
@@ -23,12 +24,18 @@ test('fails when a step hits too often or not at all', () => {
 });
 
 test('rejects upstream files with a wrong checksum', async () => {
-  await assert.rejects(fetchUpstream(async () => 'tampered'), /checksum mismatch/);
+  await assert.rejects(
+    fetchUpstream(async () => 'tampered'),
+    /checksum mismatch/,
+  );
 });
 
 test('refuses to overwrite an existing directory', async () => {
   const dir = await mkdtemp(join(tmpdir(), 'gilded-rose-'));
-  await assert.rejects(writeVariant(dir, async () => ''), /already exists/);
+  await assert.rejects(
+    writeVariant(dir, async () => ''),
+    /already exists/,
+  );
 });
 
 async function loadVariant() {

@@ -42,7 +42,9 @@ function checkRange(base, head, title) {
   for (const sha of commits) {
     const header = git('log', '-1', '--format=%s', sha).trim();
     if (!isRefactor(header)) continue;
-    const changed = paths(git('diff-tree', '--no-commit-id', '--name-only', '--no-renames', '-r', '-z', sha));
+    const changed = paths(
+      git('diff-tree', '--no-commit-id', '--name-only', '--no-renames', '-r', '-z', sha),
+    );
     problems.push(...violations(`${sha.slice(0, 7)} "${header}"`, changed));
   }
   if (title && isRefactor(title)) {
@@ -60,13 +62,17 @@ function main(argv) {
     const titleAt = argv.indexOf('--title');
     problems = checkRange(argv[1], argv[2], titleAt > 0 ? argv[titleAt + 1] : '');
   } else {
-    console.error('Usage: check-refactor.mjs --message-file <file> | --range <base> <head> [--title <t>]');
+    console.error(
+      'Usage: check-refactor.mjs --message-file <file> | --range <base> <head> [--title <t>]',
+    );
     process.exit(2);
   }
   if (problems.length > 0) {
     console.error(problems.join('\n'));
     console.error('\nA refactor must not change eval expectations or schemas (ADR 2).');
-    console.error('Split the change: refactor in one commit, the behavior change in a feat or fix commit.');
+    console.error(
+      'Split the change: refactor in one commit, the behavior change in a feat or fix commit.',
+    );
     process.exit(1);
   }
 }
