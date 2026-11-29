@@ -46,6 +46,7 @@ export async function writeVariant(outDir, fetchFile = fetchFromGitHub) {
   await writeFile(join(outDir, 'LICENSE'), upstream['license.txt']);
 }
 
+// Stryker disable next-line all: entry-point guard; a mutant would run main() inside the test process.
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const outDir = resolve(process.argv[2] ?? DEFAULT_OUT);
   await writeVariant(outDir);

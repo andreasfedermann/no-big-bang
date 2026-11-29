@@ -77,4 +77,5 @@ function main(argv) {
   }
 }
 
+// Stryker disable next-line all: entry-point guard; a mutant would run main() inside the test process.
 if (import.meta.url === pathToFileURL(process.argv[1]).href) main(process.argv.slice(2));
