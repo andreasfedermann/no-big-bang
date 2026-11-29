@@ -1,5 +1,10 @@
-# Local guardrails for this repository (ADR 2).
+# Local guardrails for this repository (ADR 2, ADR 9).
 # `npm install` installs lefthook and registers the hooks.
+pre-commit:
+  commands:
+    biome:
+      glob: "*.{js,mjs,json}"
+      run: npx --no-install biome check --no-errors-on-unmatched --files-ignore-unknown=true {staged_files}
 commit-msg:
   commands:
     commitlint:
