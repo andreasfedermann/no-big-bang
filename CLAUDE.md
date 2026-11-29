@@ -25,6 +25,7 @@ Rationale lives in docs/adr/. A method document follows later.
 - Never check in eval repos under GPL/LGPL (Trivia, JFreeChart). Fetch them by script into evals/repos/.
 - Record larger decisions as an ADR in docs/adr/, not only in a commit.
 - Never mix structural and behavioral changes in one commit.
+- Never fill in the `## Theory` or `## Prediction` section of a pull request. The maintainer writes them (ADR 13).
 
 ## Commits and branches
 - Conventional Commits: `type(scope): subject`, imperative, max. 72 characters (ADR 2).
