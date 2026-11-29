@@ -6,6 +6,8 @@ Date: 2026-11-29
 
 Accepted
 
+Amended by ADR 10.
+
 ## Context
 
 Guardrails are enforced mechanically, not just described (ADR 2). A check
