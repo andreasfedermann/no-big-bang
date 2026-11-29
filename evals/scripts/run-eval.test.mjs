@@ -17,7 +17,9 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { afterEach, beforeEach, test } from 'vitest';
+import { sha256, VARIANT_SHA256 } from './gilded-rose-variant.mjs';
 import {
+  checkRepo,
   execHarness,
   isolatedEnv,
   nextRun,
@@ -26,6 +28,7 @@ import {
   record,
   resolveSkillset,
   runEval,
+  SCENARIOS,
   slug,
 } from './run-eval.mjs';
 
@@ -273,6 +276,10 @@ function setup(repo, overrides = {}) {
         return now;
       },
       log: () => {},
+      expected: {
+        'src/stockroom.js': sha256('if (freshness >= (x)) {}'),
+        'TASK.md': sha256('# Task'),
+      },
       ...overrides,
     },
   };
@@ -400,6 +407,30 @@ test('fails loudly when the scenario repo is not fetched and installed', async (
     runEval(config('good'), deps),
     /repo is not ready: run `npm run fetch:gilded-rose`, then `npm ci` in it/,
   );
+});
+
+test('fails loudly when the scenario repo is out of date', async () => {
+  const repo = await scenarioRepo();
+  const { deps } = setup(repo);
+  await writeFile(join(repo, 'src/stockroom.js'), 'if (freshness > (x)) {}');
+  await assert.rejects(
+    runEval(config('good'), deps),
+    /repo is out of date \(src\/stockroom\.js is missing or differs\): delete it, run `npm run fetch:gilded-rose`, then `npm ci` in it/,
+  );
+  await rm(join(repo, 'TASK.md'));
+  await assert.rejects(
+    checkRepo(repo, { 'TASK.md': sha256('# Task') }, 'npm run fetch:x'),
+    /out of date \(TASK\.md is missing or differs\): delete it, run `npm run fetch:x`/,
+  );
+  await checkRepo(repo, {}, 'npm run fetch:x');
+});
+
+test('expects the gilded rose variant and the current task', async () => {
+  const template = new URL('../scenarios/gilded-rose/TASK.md', import.meta.url);
+  assert.deepEqual(await SCENARIOS['gilded-rose'].expected(), {
+    'src/stockroom.js': VARIANT_SHA256,
+    'TASK.md': sha256(await readFile(template, 'utf8')),
+  });
 });
 
 // Stand-ins for the real CLIs on PATH. They answer --version and print what

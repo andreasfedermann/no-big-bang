@@ -26,6 +26,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs as parseCli } from 'node:util';
+import { sha256, VARIANT_SHA256 } from './gilded-rose-variant.mjs';
 import { harnesses } from './harnesses.mjs';
 import { score as scorePhase4 } from './score-phase-4.mjs';
 
@@ -33,8 +34,30 @@ const here = dirname(fileURLToPath(import.meta.url));
 export const ROOT = resolve(here, '../..');
 
 export const SCENARIOS = {
-  'gilded-rose': { repo: 'evals/repos/gilded-rose', fetch: 'npm run fetch:gilded-rose' },
+  'gilded-rose': {
+    repo: 'evals/repos/gilded-rose',
+    fetch: 'npm run fetch:gilded-rose',
+    // Checksums of what a fresh fetch writes. An older copy would be
+    // measured silently against code that no longer matches the scorer.
+    expected: async () => ({
+      'src/stockroom.js': VARIANT_SHA256,
+      'TASK.md': sha256(await readFile(join(ROOT, 'evals/scenarios/gilded-rose/TASK.md'))),
+    }),
+  },
 };
+
+export async function checkRepo(repo, expected, fetch) {
+  const refetch = `delete it, run \`${fetch}\`, then \`npm ci\` in it`;
+  if (!existsSync(join(repo, 'node_modules'))) {
+    throw new Error(`${repo} is not ready: run \`${fetch}\`, then \`npm ci\` in it`);
+  }
+  for (const [path, sum] of Object.entries(expected)) {
+    const file = join(repo, path);
+    if (!existsSync(file) || sha256(await readFile(file)) !== sum) {
+      throw new Error(`${repo} is out of date (${path} is missing or differs): ${refetch}`);
+    }
+  }
+}
 
 const OPTIONS = {
   harness: { type: 'string' },
@@ -204,12 +227,11 @@ export async function runEval(
     score = scorePhase4,
     clock = Date.now,
     log = console.log,
+    expected,
   } = {},
 ) {
-  if (!existsSync(join(repo, 'node_modules'))) {
-    const { fetch } = SCENARIOS[config.scenario];
-    throw new Error(`${repo} is not ready: run \`${fetch}\`, then \`npm ci\` in it`);
-  }
+  const scenario = SCENARIOS[config.scenario];
+  await checkRepo(repo, expected ?? (await scenario.expected()), scenario.fetch);
   const adapter = harnesses[config.harness];
   const version = harnessVersion(adapter, sourceEnv);
   const skillset = await resolveSkillset(config.skills, root);

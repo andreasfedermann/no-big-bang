@@ -33,6 +33,14 @@ npm run fetch:gilded-rose
 (cd evals/repos/gilded-rose && npm ci)
 ```
 
+Run all commands from the repository root. Inside
+`evals/repos/gilded-rose`, npm finds the task's own `package.json` and
+reports `Missing script`.
+
+The fetch refuses to overwrite an existing copy. Before the first run, the
+runner checks the copy against the current variant and task. If it reports
+the copy as out of date, delete `evals/repos/gilded-rose` and fetch again.
+
 Then authenticate (see below) and run one configuration five times:
 
 ```sh
